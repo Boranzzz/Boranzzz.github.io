@@ -311,6 +311,48 @@
         width: 100%;
         height: auto;
       }
+      .highlight-result {
+        margin-top: 0.9rem;
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: var(--ink);
+      }
+      .highlight-result p { margin: 0 0 0.65rem; }
+      .highlight-result .reg {
+        margin: 0.2rem 0 0.7rem;
+        font-size: 0.92rem;
+      }
+      .highlight-result table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 0.7rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .highlight-result th,
+      .highlight-result td {
+        text-align: left;
+        padding: 0.35rem 0.5rem 0.35rem 0;
+        border-bottom: 1px solid var(--line);
+        vertical-align: baseline;
+      }
+      .highlight-result th { font-weight: 600; color: var(--ink-strong); }
+      .highlight-result td:last-child,
+      .highlight-result th:last-child { text-align: right; }
+      .highlight-result .note,
+      .highlight-result .aside {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .highlight-result .aside {
+        font-style: italic;
+      }
+      .highlight-result .aside mark {
+        background: #fff176;
+        color: inherit;
+        font-style: inherit;
+        padding: 0 0.15em;
+      }
       .entry + .entry {
         margin-top: 2.1rem;
       }
@@ -360,6 +402,24 @@
             width="6016"
             height="3216"
           />
+          <div class="highlight-result">
+            <p>I estimate a benchmark from a search-and-matching model following Hall and Schulhofer-Wohl (2018, AEJ: Macro):</p>
+            <p class="reg">log(Y<sub>ct</sub>) = α<sub>c</sub> + δ<sub>t</sub> + θ<sub>q</sub> + β U<sub>ct</sub> + γ P<sub>ct</sub> + ε<sub>ct</sub>.</p>
+            <p>Y<sub>ct</sub> is administrative urban new employment per calendar day, U<sub>ct</sub> is the public unemployment rate, and P<sub>ct</sub> is 1 for a worsening reading and 0 for an improving reading. The regression includes city, P-reference year, and quarter fixed effects.</p>
+            <table>
+              <thead>
+                <tr><th>Variable</th><th>Coefficient</th><th>Std. error</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Pressure (P<sub>ct</sub>)</td><td>0.618</td><td>0.275</td></tr>
+                <tr><td>Public unemployment (U<sub>ct</sub>)</td><td>−0.767</td><td>0.406</td></tr>
+                <tr><td>Observations</td><td>29</td><td></td></tr>
+                <tr><td>OLS p-value for γ = 0</td><td>0.044</td><td></td></tr>
+              </tbody>
+            </table>
+            <p>The conventional OLS test rejects H<sub>0</sub>: γ = 0 at the 5% level.<br><span class="aside"><mark>(It seems to be working! Yeeeeeeh!)</mark></span></p>
+            <p class="note">Wild cluster bootstrap p-values are 0.061 (Webb) and 0.062 (Rademacher), using five non-singleton city clusters.</p>
+          </div>
         </div>
       </div>
       <div class="entry">
