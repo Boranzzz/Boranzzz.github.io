@@ -234,8 +234,80 @@
         color: var(--muted);
       }
       .entry + .entry {
-        margin-top: 1.5rem;
+        margin-top: 2.1rem;
       }
+      .entry-date {
+        margin: 0 0 0.28rem;
+        font-size: 0.82rem;
+        line-height: 1.3;
+        color: var(--muted);
+      }
+      .entry-title .title {
+        color: var(--link);
+        font-weight: 500;
+        line-height: 1.5;
+      }
+      .entry-extra {
+        margin: 0.7rem 0 0;
+      }
+      .read-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.38rem;
+        height: 1.4rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--link);
+        font: inherit;
+        font-size: 0.95rem;
+        font-weight: 500;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .read-label {
+        text-decoration: underline;
+        text-underline-offset: 0.18em;
+        text-decoration-thickness: 1px;
+      }
+      .read-mark {
+        position: relative;
+        width: 0.55rem;
+        height: 0.55rem;
+        flex: 0 0 0.55rem;
+      }
+      .read-mark::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 0.26rem 0 0.26rem 0.38rem;
+        border-color: transparent transparent transparent currentColor;
+        transform: translate(-42%, -50%);
+      }
+      .read-toggle[aria-expanded="true"] .read-mark::before {
+        border-width: 0.38rem 0.26rem 0 0.26rem;
+        border-color: currentColor transparent transparent transparent;
+        transform: translate(-50%, -42%);
+      }
+      .read-panel {
+        display: none;
+        box-sizing: border-box;
+        max-width: 38rem;
+        margin: 0.75rem 0 0;
+        padding: 0.9rem 1rem 1rem;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        font-size: 0.95rem;
+        line-height: 1.65;
+      }
+      .read-panel.is-open { display: block; }
+      .read-panel p { margin: 0 0 0.75rem; }
+      .read-panel p:last-child { margin-bottom: 0; }
     </style>
   </head>
   <body>
@@ -256,18 +328,55 @@
     </nav>
     <div class="container">
       <h1>Blog</h1>
+      <div id="posts"></div>
     </div>
+    <script src="./posts.js"></script>
     <script>
       (function () {
         var nav = document.querySelector(".site-nav");
         var button = nav && nav.querySelector(".nav-toggle");
         var label = button && button.querySelector(".nav-toggle-text");
-        if (!button) return;
-        button.addEventListener("click", function () {
-          var open = nav.classList.toggle("is-open");
-          button.setAttribute("aria-expanded", open ? "true" : "false");
-          if (label) label.textContent = open ? "Close" : "Menu";
+        if (button) {
+          button.addEventListener("click", function () {
+            var open = nav.classList.toggle("is-open");
+            button.setAttribute("aria-expanded", open ? "true" : "false");
+            if (label) label.textContent = open ? "Close" : "Menu";
+          });
+        }
+        var list = document.getElementById("posts");
+        function text(value) {
+          return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+        }
+        (window.blogPosts || []).forEach(function (post, index) {
+          var id = "post-" + index;
+          var paragraphs = (post.body || [])
+            .map(function (paragraph) {
+              return "<p>" + text(paragraph) + "</p>";
+            })
+            .join("");
+          list.insertAdjacentHTML(
+            "beforeend",
+            '<article class="entry">' +
+              '<p class="entry-date">' + text(post.date) + "</p>" +
+              '<p class="entry-title"><span class="title">' + text(post.title) + "</span></p>" +
+              '<p class="entry-desc">' + text(post.intro) + "</p>" +
+              '<p class="entry-extra"><button class="read-toggle" type="button" aria-expanded="false" aria-controls="' + id + '">' +
+              '<span class="read-mark" aria-hidden="true"></span><span class="read-label">Read more</span></button></p>' +
+              '<div class="read-panel" id="' + id + '">' + paragraphs + "</div></article>"
+          );
         });
+        var toggles = document.querySelectorAll(".read-toggle");
+        for (var i = 0; i < toggles.length; i++) {
+          toggles[i].addEventListener("click", function () {
+            var panel = document.getElementById(this.getAttribute("aria-controls"));
+            if (!panel) return;
+            var open = panel.classList.toggle("is-open");
+            this.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+        }
       })();
     </script>
   </body>
