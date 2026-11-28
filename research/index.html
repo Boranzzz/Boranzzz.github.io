@@ -403,21 +403,21 @@
             height="3368"
           />
           <div class="highlight-result">
-            <p>Motivated by Hall and Schulhofer-Wohl (2018, AEJ: Macro), I test whether pressure adds information beyond published unemployment rates:</p>
-            <p class="reg">log(Y<sub>c,t+1</sub>) = α<sub>c</sub> + δ<sub>year(t)</sub> + η<sub>quarter(t)</sub><br>+ β U<sup>public</sup><sub>ct</sub> + γ ΔP<sub>ct</sub> + ε<sub>c,t+1</sub>.</p>
-            <p>Y<sub>c,t+1</sub> is administrative urban new employment in t+1, in persons per day. U<sup>public</sup><sub>ct</sub> is the published provincial surveyed unemployment rate available by the end of t, in percentage points. ΔP<sub>ct</sub> is the pressure index at fixed θ = 1, in index points. City-quarter OLS with city, reference-year, and quarter-of-year fixed effects.</p>
+            <p>I estimate a benchmark from a search-and-matching model following Hall and Schulhofer-Wohl (2018, AEJ: Macro):</p>
+            <p class="reg">log(Y<sub>ct</sub>) = α<sub>c</sub> + δ<sub>t</sub> + θ<sub>q</sub> + β U<sub>ct</sub> + γ P<sub>ct</sub> + ε<sub>ct</sub>.</p>
+            <p>Y<sub>ct</sub> is administrative urban new employment per calendar day, U<sub>ct</sub> is the public unemployment rate, and P<sub>ct</sub> is 1 for a worsening reading and 0 for an improving reading. The regression includes city, P-reference year, and quarter fixed effects.</p>
             <table>
               <thead>
                 <tr><th>Variable</th><th>Coefficient</th><th>Std. error</th></tr>
               </thead>
               <tbody>
-                <tr><td>Pressure (ΔP<sub>ct</sub>)</td><td>0.0072</td><td>0.0027</td></tr>
-                <tr><td>Public unemployment (U<sup>public</sup><sub>ct</sub>)</td><td>−0.2207</td><td>0.2781</td></tr>
-                <tr><td>OLS p-value for γ = 0</td><td>0.0124</td><td></td></tr>
+                <tr><td>Pressure (P<sub>ct</sub>)</td><td>0.618</td><td>0.275</td></tr>
+                <tr><td>Public unemployment (U<sub>ct</sub>)</td><td>−0.767</td><td>0.406</td></tr>
+                <tr><td>OLS p-value for γ = 0</td><td>0.044</td><td></td></tr>
               </tbody>
             </table>
             <p>The conventional OLS test rejects H<sub>0</sub>: γ = 0 at the 5% level. This suggests that buffer-sector pressure signals may reveal labor-market conditions beyond what unemployment rates capture.<br><span class="aside"><mark>(It seems to be working! Yeeeeeh! Still a very rough first pass, though.)</mark></span></p>
-            <p class="note">Wild bootstrap p-values are 0.0852 (Webb) and 0.0723 (Rademacher).</p>
+            <p class="note">Wild cluster bootstrap p-values are 0.061 (Webb) and 0.062 (Rademacher), using five non-singleton city clusters.</p>
           </div>
         </div>
       </div>
