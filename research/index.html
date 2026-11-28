@@ -344,6 +344,9 @@
         color: var(--muted);
         font-size: 0.82rem;
       }
+      .highlight-result .note + .note {
+        margin-top: 0.55rem;
+      }
       .highlight-result .aside {
         font-style: italic;
       }
@@ -417,7 +420,8 @@
               </tbody>
             </table>
             <p>The conventional OLS test rejects H<sub>0</sub>: γ = 0 at the 5% level. This suggests that buffer-sector pressure signals may reveal labor-market conditions beyond what unemployment rates capture.<br><span class="aside"><mark>(It seems to be working! Yeeeeeh! Still a very rough first pass, though.)</mark></span></p>
-            <p class="note">Wild bootstrap p-values are 0.0852 (Webb) and 0.0723 (Rademacher).</p>
+            <p class="note">I also check whether the result simply reflects updates in published unemployment or growth in ride-hailing activity. The pressure coefficient remains positive after controlling for each separately (OLS p = 0.0205 and 0.0762, respectively), although these checks are suggestive rather than conclusive.</p>
+            <p class="note">For the main specification, wild bootstrap p-values are 0.0852 (Webb) and 0.0723 (Rademacher).</p>
           </div>
         </div>
       </div>
