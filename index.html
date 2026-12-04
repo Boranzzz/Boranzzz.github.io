@@ -358,6 +358,50 @@
         color: var(--ink-strong);
       }
 
+      .thought {
+        margin: 22px 0 0;
+        padding: 0 0 0 0.85rem;
+        border-left: 1px solid var(--line);
+        color: var(--muted);
+      }
+
+      .thought p,
+      .thought blockquote,
+      .thought figcaption {
+        margin: 0;
+      }
+
+      .thought-lead {
+        font-size: 14px;
+        font-style: normal;
+        line-height: 1.5;
+      }
+
+      .thought blockquote {
+        margin-top: 0.35rem;
+        padding: 0;
+        border: 0;
+        font-size: 13px;
+        font-style: italic;
+        line-height: 1.55;
+      }
+
+      .thought figcaption {
+        margin-top: 0.4rem;
+        font-size: 12px;
+        font-style: normal;
+        line-height: 1.45;
+      }
+
+      .thought a {
+        color: inherit;
+        text-underline-offset: 2px;
+      }
+
+      .thought a:hover {
+        color: var(--ink);
+      }
+
       .nowrap {
         white-space: nowrap;
       }
@@ -495,6 +539,18 @@
                 immediately obvious.
               </p>
             </div>
+
+            <figure class="thought">
+              <p class="thought-lead">A thought I often return to:</p>
+              <blockquote>
+                <p>“We must look at the price system as such a mechanism for communicating information if we want to understand its real function.”</p>
+              </blockquote>
+              <figcaption>
+                — F. A. Hayek,
+                <a href="https://www.econlib.org/library/Essays/hykKnw.html">The Use of Knowledge in Society</a>
+                (1945)
+              </figcaption>
+            </figure>
           </div>
 
           <aside class="profile">
