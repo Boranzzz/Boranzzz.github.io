@@ -240,6 +240,7 @@
       .entry-extra {
         margin: 0.7rem 0 0;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 1.15rem;
       }
@@ -318,12 +319,21 @@
         height: auto;
       }
       .highlight-result {
-        margin-top: 0.9rem;
+        margin-top: 0;
         font-size: 0.9rem;
         line-height: 1.55;
         color: var(--ink);
       }
       .highlight-result p { margin: 0 0 0.65rem; }
+      .highlight-figure {
+        margin: 1.05rem 0;
+      }
+      .highlight-figure figcaption {
+        margin-top: 0.4rem;
+        color: inherit;
+        font-size: 0.82rem;
+        line-height: 1.4;
+      }
       .highlight-result .reg {
         margin: 0.2rem 0 0.7rem;
         font-size: 0.92rem;
@@ -389,45 +399,44 @@
         <p class="entry-title">
           <span class="title">
             Reading Labor-Market Pressure Through Buffer Sectors:
-            <span class="subtitle">A Measurement Framework Using Chinese Ride-Hailing Data</span>
+            <span class="subtitle">A Measurement Framework Using Ride-Hailing Data</span>
           </span>
         </p>
         <p class="entry-desc">
-          Using ride-hailing data from several Chinese cities, I study <em>when</em>
-          changes in driver activity and earnings can reveal shifts in job
-          opportunities elsewhere. I develop a measurement framework to
-          distinguish labor-market pressure from changes within the ride-hailing
-          market, and examine what the available data can—and cannot—tell us.
+          Workers can remain employed even as regular job opportunities deteriorate.
+          This paper develops a measurement framework that specifies when
+          buffer-sector participation and returns reveal changes in outside
+          opportunities. I construct a pressure index from Chinese local government
+          ride-hailing reports and examine its information beyond published
+          unemployment rates. An application to France extends the analysis to
+          vacancies and working hours.
         </p>
         <p class="entry-extra">
           <button class="entry-link highlight-toggle" type="button" aria-expanded="false" aria-controls="ride-hailing-highlight"><span class="highlight-mark" aria-hidden="true"></span><span class="highlight-label">Highlight</span></button>
-          <a class="entry-link" href="slides/buffer-pressure-short.pdf?v=7">Slides</a>
-          <a class="entry-link">Dataset</a>
+          <a class="entry-link" role="link" aria-disabled="true">Paper</a>
+          <a class="entry-link" role="link" aria-disabled="true">Slides</a>
         </p>
         <div class="highlight-panel" id="ride-hailing-highlight">
-          <img
-            src="../images/labor-market-pressure-readings-hd.png"
-            alt="Labor-market pressure readings across Chinese cities, 2024 to 2026. Color is the pressure score at θ = 1."
-            width="6496"
-            height="3368"
-          />
           <div class="highlight-result">
-            <p>Motivated by Hall and Schulhofer-Wohl (2018, AEJ: Macro), I test whether pressure adds information beyond published unemployment rates:</p>
-            <p class="reg">log(Y<sub>c,t+1</sub>) = α<sub>c</sub> + δ<sub>year(t)</sub> + η<sub>quarter(t)</sub> + β U<sup>public</sup><sub>ct</sub> + γ ΔP<sub>ct</sub> + ε<sub>c,t+1</sub>.</p>
-            <p>Y<sub>c,t+1</sub> is administrative urban new employment in t+1, in persons per day. U<sup>public</sup><sub>ct</sub> is the published provincial surveyed unemployment rate available by the end of t, in percentage points. ΔP<sub>ct</sub> is the pressure index at fixed θ = 1, in index points. City-quarter OLS with city, reference-year, and quarter-of-year fixed effects.</p>
-            <table>
-              <thead>
-                <tr><th>Variable</th><th>Coefficient</th><th>Std. error</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Pressure (ΔP<sub>ct</sub>)</td><td>0.0072</td><td>0.0027</td></tr>
-                <tr><td>Public unemployment (U<sup>public</sup><sub>ct</sub>)</td><td>−0.2207</td><td>0.2781</td></tr>
-                <tr><td>OLS p-value for γ = 0</td><td>0.0124</td><td></td></tr>
-              </tbody>
-            </table>
-            <p>The conventional OLS test rejects H<sub>0</sub>: γ = 0 at the 5% level. This suggests that buffer-sector pressure signals may reveal labor-market conditions beyond what unemployment rates capture.<br><span class="aside"><mark>(It seems to be working! Yeeeeeh! Still a very rough first pass, though.)</mark></span></p>
-            <p class="note">I also check whether the result simply reflects updates in published unemployment or growth in ride-hailing activity. The pressure coefficient remains positive after controlling for each separately (OLS p = 0.0205 and 0.0762, respectively), although these checks are suggestive rather than conclusive.</p>
-            <p class="note">For the main specification, wild bootstrap p-values are 0.0852 (Webb) and 0.0723 (Rademacher).</p>
+            <p>In a sample of 56 observations across 14 Chinese cities, the pressure
+              index accounts for 12.47% of the variation in subsequent administrative
+              employment flows left unexplained by unemployment and fixed effects.
+              Combining activity and receipts provides greater incremental fit than
+              either component alone, although robust inference remains inconclusive.</p>
+            <figure class="highlight-figure">
+              <img
+                src="../images/france-aggregate-pressure.png"
+                alt="French national quarterly pressure index, vacancy growth and average weekly hours growth, 2011Q3–2025Q4. The shaded interval marks 2020–2021."
+                width="4260"
+                height="4440"
+              />
+              <figcaption>French national data. Shading marks 2020–2021.</figcaption>
+            </figure>
+            <p>In France, higher pressure is associated with weaker growth in vacancies
+              and average weekly working hours, conditional on unemployment. These
+              findings suggest that buffer-sector outcomes may help measure
+              recruitment and working-hours adjustments that unemployment alone
+              does not fully capture.</p>
           </div>
         </div>
       </div>
