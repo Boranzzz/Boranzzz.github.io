@@ -240,6 +240,32 @@
       .entry + .entry {
         margin-top: 1.5rem;
       }
+      .entry-extra {
+        margin: 0.7rem 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.15rem;
+      }
+      .entry-link {
+        display: inline-flex;
+        align-items: center;
+        height: 1.4rem;
+        color: var(--link);
+        font-size: 0.95rem;
+        font-weight: 500;
+        line-height: 1;
+        text-decoration: underline;
+        text-underline-offset: 0.18em;
+        text-decoration-thickness: 1px;
+        cursor: default;
+      }
+      a.entry-link[href] {
+        cursor: pointer;
+      }
+      a.entry-link[href]:hover {
+        color: var(--link-hover);
+      }
     </style>
   </head>
   <body>
@@ -261,8 +287,11 @@
     <main class="container">
       <h1>Notes</h1>
       <article class="entry">
-        <h2 class="entry-title"><a href="https://boranzzz.github.io/building-an-economy/">Building an Economy</a></h2>
+        <h2 class="entry-title"><span class="title">Building an Economy</span></h2>
         <p class="entry-desc"><em>This is my personal workbook in quantitative macroeconomics, where I use real-world data to build and explore economic models I learn in class and from textbooks.</em></p>
+        <p class="entry-extra">
+          <a class="entry-link" href="https://boranzzz.github.io/building-an-economy/">Access</a>
+        </p>
       </article>
     </main>
     <script>
