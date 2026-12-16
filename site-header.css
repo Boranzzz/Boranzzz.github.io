@@ -148,7 +148,7 @@
   }
 
   .site-brand .site-name {
-    font-size: clamp(1.25rem, 5.25vw, 1.8125rem);
+    font-size: clamp(1.5625rem, 5.25vw, 1.8125rem);
   }
 
   .site-brand .site-tagline {
